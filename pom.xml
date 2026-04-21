@@ -1,0 +1,258 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+    <!-- ═══ GAV Coordinates ═══ -->
+  <groupId>com.enterprise</groupId>
+  <artifactId>enterprise-app</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>Enterprise Application Parent</name>
+  <description>This is a complete, production-grade enterprise application with every topic covered — multi-module Maven, parent POM inheritance, full CRUD, JWT auth, cookies, servlet filters, role-based authorization, HikariCP connection pooling, BCrypt, and comprehensive JUnit 5 + Mockito testing. </description>
+     <!-- ═══ Child Modules ═══ -->
+  <modules>
+  	<module>enterprise-common</module>
+  	<module>enterprise-auth</module>
+  	<module>enterprise-core</module>
+  	<module>enterprise-web</module>
+  </modules>
+    <!-- ═══ Shared Properties (Inherited by ALL children) ═══ -->
+  <properties>
+  <!-- Java -->
+     <java.version>21</java.version>
+     <maven.compiler.source>21</maven.compiler.source>
+     <maven.compiler.target>21</maven.compiler.target>
+     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+     
+     <!-- Library Versions - Single source of truth -->
+     <mysql.version>8.3.0</mysql.version>
+     <jjwt.version>0.13.0</jjwt.version>
+     <bcrypt.version>0.10.2</bcrypt.version>
+     <servlet.api.version>6.0.0</servlet.api.version>
+     <jackson.version>3.1.0</jackson.version>
+     <junit.version>6.0.3</junit.version>
+     <mockito.version>5.18.0</mockito.version>
+     <slf4j.version>2.0.17</slf4j.version>
+     <logback.version>1.4.14</logback.version>
+     <tomcat.version>9.0.82</tomcat.version>
+     <hikari.version>7.0.2</hikari.version>
+  </properties>  
+   <!-- ═══ Dependency Management (Version Lock) ═══ -->
+   <!-- Children inherit versions, only declare what they need -->
+   <dependencyManagement>
+    <dependencies>
+        <!-- ─ Sibling modules ─ -->
+            <dependency>
+                <groupId>com.enterprise</groupId>
+                <artifactId>enterprise-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.enterprise</groupId>
+                <artifactId>enterprise-auth</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.enterprise</groupId>
+                <artifactId>enterprise-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        <!-- ─ Servlet API ─ -->
+        <!-- Source: https://mvnrepository.com/artifact/jakarta.servlet/jakarta.servlet-api -->
+		<dependency>
+		    <groupId>jakarta.servlet</groupId>
+		    <artifactId>jakarta.servlet-api</artifactId>
+		    <version>${servlet.api.version}</version>
+		    <scope>provided</scope>
+		</dependency>
+        <!-- ─ MySQL ─ -->
+        <!-- Source: https://mvnrepository.com/artifact/com.mysql/mysql-connector-j -->
+		<dependency>
+		    <groupId>com.mysql</groupId>
+		    <artifactId>mysql-connector-j</artifactId>
+		    <version>${mysql.version}</version>
+		    <scope>compile</scope>
+		</dependency>
+		<!-- ─ HikariCP Connection Pool ─ -->
+		<!-- Source: https://mvnrepository.com/artifact/com.zaxxer/HikariCP -->
+		<dependency>
+		    <groupId>com.zaxxer</groupId>
+		    <artifactId>HikariCP</artifactId>
+		    <version>${hikari.version}</version>
+		    <scope>compile</scope>
+		</dependency>
+		<!-- ─ JWT ─ -->
+		<!-- Source: https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt-api -->
+		<dependency>
+		    <groupId>io.jsonwebtoken</groupId>
+		    <artifactId>jjwt-api</artifactId>
+		    <version>${jjwt.version}</version>
+		    <scope>compile</scope>
+		</dependency>
+		<!-- Source: https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt-impl -->
+		<dependency>
+		    <groupId>io.jsonwebtoken</groupId>
+		    <artifactId>jjwt-impl</artifactId>
+		    <version>${jjwt.version}</version>
+		    <scope>runtime</scope>
+		</dependency>
+		<!-- Source: https://mvnrepository.com/artifact/io.jsonwebtoken/jjwt-jackson -->
+		<dependency>
+		    <groupId>io.jsonwebtoken</groupId>
+		    <artifactId>jjwt-jackson</artifactId>
+		    <version>${jjwt.version}</version>
+		    <scope>runtime</scope>
+		</dependency>
+        <!-- ─ BCrypt Password Hashing ─ -->
+        <!-- Source: https://mvnrepository.com/artifact/at.favre.lib/bcrypt -->
+		<dependency>
+		    <groupId>at.favre.lib</groupId>
+		    <artifactId>bcrypt</artifactId>
+		    <version>${bcrypt.version}</version>
+		    <scope>compile</scope>
+		</dependency>
+        <!-- ─ Jackson JSON ─ -->
+		<!-- Source: https://mvnrepository.com/artifact/tools.jackson.core/jackson-databind -->
+		<dependency>
+		    <groupId>tools.jackson.core</groupId>
+		    <artifactId>jackson-databind</artifactId>
+		    <version>${jackson.version}</version>
+		    <scope>compile</scope>
+		</dependency>
+		<!-- ─ Logging ─ -->
+		<!-- Source: https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
+		<dependency>
+		    <groupId>org.slf4j</groupId>
+		    <artifactId>slf4j-api</artifactId>
+		    <version>${slf4j.version}</version>
+		    <scope>compile</scope>
+		</dependency>       
+        <!-- Source: https://mvnrepository.com/artifact/ch.qos.logback/logback-classic -->
+		<dependency>
+		    <groupId>ch.qos.logback</groupId>
+		    <artifactId>logback-classic</artifactId>
+		    <version>${logback.version}</version>
+		    <scope>compile</scope>
+		</dependency>
+        <!-- ─ Testing ─ -->
+        <!-- Source: https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter -->
+		<dependency>
+		    <groupId>org.junit.jupiter</groupId>
+		    <artifactId>junit-jupiter</artifactId>
+		    <version>${junit.version}</version>
+		    <scope>test</scope>
+		</dependency>
+        <!-- Source: https://mvnrepository.com/artifact/org.mockito/mockito-core -->
+		<dependency>
+		    <groupId>org.mockito</groupId>
+		    <artifactId>mockito-core</artifactId>
+		    <version>${mockito.version}</version>
+		    <scope>test</scope>
+		</dependency>
+        <!-- Source: https://mvnrepository.com/artifact/org.mockito/mockito-junit-jupiter -->
+		<dependency>
+		    <groupId>org.mockito</groupId>
+		    <artifactId>mockito-junit-jupiter</artifactId>
+		    <version>${mockito.version}</version>
+		    <scope>test</scope>
+		</dependency>
+    </dependencies>
+   </dependencyManagement>
+   <!-- ═══ Plugin Management (Inherited by ALL children) ═══ -->
+    <build>
+     <pluginManagement>
+       <plugins>
+        <!-- Compiler -->
+               <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.11.0</version>
+                    <configuration>
+                        <source>${java.version}</source>
+                        <target>${java.version}</target>
+                        <encoding>UTF-8</encoding>
+                    </configuration>
+                </plugin>
+                 <!-- Surefire (Unit Tests) -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.2.2</version>
+                    <configuration>
+                        <includes>
+                            <include>**/*Test.java</include>
+                        </includes>
+                    </configuration>
+                </plugin>
+                <!-- Failsafe (Integration Tests) -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-failsafe-plugin</artifactId>
+                    <version>3.2.2</version>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>integration-test</goal>
+                                <goal>verify</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <!-- JaCoCo Code Coverage -->
+                <plugin>
+                    <groupId>org.jacoco</groupId>
+                    <artifactId>jacoco-maven-plugin</artifactId>
+                    <version>0.8.11</version>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>prepare-agent</goal>
+                                <goal>report</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <!-- WAR plugin for enterprise-web -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-war-plugin</artifactId>
+                    <version>3.4.0</version>
+                </plugin>
+                <!-- Tomcat embed plugin -->
+                <plugin>
+                    <groupId>org.apache.tomcat.maven</groupId>
+                    <artifactId>tomcat7-maven-plugin</artifactId>
+                    <version>2.2</version>
+                </plugin>
+       
+       </plugins>
+     </pluginManagement>
+    </build>
+    <!-- ═══ Profiles ═══ -->
+    <profiles>
+        <profile>
+            <id>dev</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <db.url>jdbc:mysql://localhost:3306/enterprise_db</db.url>
+                <db.username>root</db.username>
+                <db.password>1234</db.password>
+                <jwt.secret>devSecretKey1234567890abcdefghijk</jwt.secret>
+                <jwt.expiry>3600000</jwt.expiry>
+                <log.level>DEBUG</log.level>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>prod</id>
+            <properties>
+                <db.url>jdbc:mysql://prod-db:3306/enterprise_db</db.url>
+                <db.username>${env.DB_USER}</db.username>
+                <db.password>${env.DB_PASS}</db.password>
+                <jwt.secret>${env.JWT_SECRET}</jwt.secret>
+                <jwt.expiry>1800000</jwt.expiry>
+                <log.level>WARN</log.level>
+            </properties>
+        </profile>
+    </profiles>
+</project>

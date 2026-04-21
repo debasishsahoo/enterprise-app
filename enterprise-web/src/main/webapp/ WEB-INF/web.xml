@@ -1,0 +1,133 @@
+<!-- enterprise-web/src/main/webapp/WEB-INF/web.xml -->
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <display-name>Enterprise Application</display-name>
+
+    <!-- ═══ Context Parameters (startup config) ═══ -->
+    <context-param>
+        <param-name>db.url</param-name>
+        <param-value>jdbc:mysql://localhost:3306/enterprise_db?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true</param-value>
+    </context-param>
+    <context-param>
+        <param-name>db.username</param-name>
+        <param-value>root</param-value>
+    </context-param>
+    <context-param>
+        <param-name>db.password</param-name>
+        <param-value>1234</param-value>
+    </context-param>
+    <context-param>
+        <param-name>jwt.secret</param-name>
+        <param-value>mySecretKey1234567890abcdefghijklmnop</param-value>
+    </context-param>
+    <context-param>
+        <param-name>jwt.expiry.ms</param-name>
+        <param-value>3600000</param-value>
+    </context-param>
+
+    <!-- ═══ Application Lifecycle Listener ═══ -->
+    <!-- Runs on startup + shutdown to init/close DB pool and services -->
+    <listener>
+        <listener-class>
+            com.enterprise.listener.AppContextListener
+        </listener-class>
+    </listener>
+
+    <!-- ═══ CORS Filter ═══ -->
+    <filter>
+        <filter-name>CorsFilter</filter-name>
+        <filter-class>com.enterprise.filter.CorsFilter</filter-class>
+        <init-param>
+            <param-name>allowedOrigins</param-name>
+            <param-value>http://localhost:3000,http://localhost:4200</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>CorsFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- ═══ JWT Auth Filter ═══ -->
+    <filter>
+        <filter-name>JwtAuthFilter</filter-name>
+        <filter-class>com.enterprise.filter.JwtAuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>JwtAuthFilter</filter-name>
+        <url-pattern>/api/*</url-pattern>
+    </filter-mapping>
+
+    <!-- ═══ Admin Role Filter - applied to /api/admin/* ═══ -->
+    <filter>
+        <filter-name>AdminRoleFilter</filter-name>
+        <filter-class>com.enterprise.filter.RoleAuthFilter</filter-class>
+        <init-param>
+            <param-name>requiredRole</param-name>
+            <param-value>ADMIN</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>AdminRoleFilter</filter-name>
+        <url-pattern>/api/admin/*</url-pattern>
+    </filter-mapping>
+
+    <!-- ═══ Servlets ═══ -->
+
+    <!-- Auth Servlet: /api/auth/* -->
+    <servlet>
+        <servlet-name>AuthServlet</servlet-name>
+        <servlet-class>com.enterprise.servlet.AuthServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AuthServlet</servlet-name>
+        <url-pattern>/api/auth/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- User Servlet: /api/users/* -->
+    <servlet>
+        <servlet-name>UserServlet</servlet-name>
+        <servlet-class>com.enterprise.servlet.UserServlet</servlet-class>
+        <load-on-startup>2</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>UserServlet</servlet-name>
+        <url-pattern>/api/users/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- Product Servlet: /api/products/* -->
+    <servlet>
+        <servlet-name>ProductServlet</servlet-name>
+        <servlet-class>com.enterprise.servlet.ProductServlet</servlet-class>
+        <load-on-startup>3</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ProductServlet</servlet-name>
+        <url-pattern>/api/products/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ═══ Error Pages ═══ -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/api/error/404</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/api/error/500</location>
+    </error-page>
+
+    <!-- ═══ Session Config ═══ -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>false</secure>   <!-- true in production -->
+        </cookie-config>
+    </session-config>
+
+</web-app>
